@@ -1,25 +1,27 @@
-package Dao;
+package com.example.order.demo.Dao;
 
-import Model.Article;
-import Model.ArticleEntity;
-import Model.Order;
-import Model.OrderEntity;
-import Repository.OrderRepository;
+import com.example.order.demo.Model.Article;
+import com.example.order.demo.Model.ArticleEntity;
+import com.example.order.demo.Model.Order;
+import com.example.order.demo.Model.OrderEntity;
+import com.example.order.demo.Repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Component
 public class orderDao {
 
     @Autowired
     private OrderRepository orderRepository;
 
     public Order createOrder(Order order) {
-        return toOrderList(orderRepository.save(toOrderEntity(order)));
+        return toOrder(orderRepository.save(toOrderEntity(order)));
     }
 
-    private Order toOrderList(OrderEntity orderEntity) {
+    private Order toOrder(OrderEntity orderEntity) {
         Order order = new Order();
         order.setArticleList(toArticleList(orderEntity.getArticleEntityList()));
         order.setId(orderEntity.getId());
@@ -55,5 +57,17 @@ public class orderDao {
             articleEntityList.add(entity);
         }
         return articleEntityList;
+    }
+
+    public List<Order> getAllOrders() {
+        return toOrderList(orderRepository.findAll());
+    }
+
+    private List<Order> toOrderList(List<OrderEntity> allOrders) {
+        List<Order> orderList = new ArrayList<>();
+        for (OrderEntity orderEntity: allOrders){
+            orderList.add(toOrder(orderEntity));
+        }
+        return orderList;
     }
 }

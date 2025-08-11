@@ -1,4 +1,4 @@
-package Model;
+package com.example.order.demo.Model;
 
 import java.util.List;
 import java.util.UUID;

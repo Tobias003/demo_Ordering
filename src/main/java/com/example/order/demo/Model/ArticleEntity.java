@@ -1,11 +1,19 @@
-package Model;
+package com.example.order.demo.Model;
+
+import jakarta.persistence.*;
 
 import java.util.UUID;
 
-public class Article {
+@Entity
+@Table(name = "Article")
+public class ArticleEntity {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
+    @Column(name = "title")
     private String title;
+    @Column(name = "price")
     private String price;
 
     public UUID getId() {

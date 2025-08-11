@@ -1,4 +1,4 @@
-package Model;
+package com.example.order.demo.Model;
 
 import jakarta.persistence.*;
 
@@ -6,13 +6,14 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "Comment")
+@Table(name = "Order_Table")
 public class OrderEntity {
 
         @Id
         @GeneratedValue(strategy = GenerationType.AUTO)
         private UUID id;
         @Column(name = "articleList")
+        @OneToMany
         private List<ArticleEntity> articleEntityList;
 
     public UUID getId() {
